@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.8.20", "3.12"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check syntax, example files, and CLI startup
+        run: |
+          docker run --rm --interactive --volume "$GITHUB_WORKSPACE:/workspace:ro" --workdir /workspace \
+            "python:${{ matrix.python }}-slim-bookworm" bash -e -s <<'CHECKS'
+          python -c "compile(open('grafana_migrate.py', 'rb').read(), 'grafana_migrate.py', 'exec')"
+          for wrapper in check.sh migrate.sh verify.sh backup.sh restore.sh; do
+            test -x "$wrapper"
+            bash -n "$wrapper"
+            bash "$wrapper" --help >/dev/null
+          done
+          for example in *.example.json; do
+            python -m json.tool "$example" >/dev/null
+          done
+          python grafana_migrate.py --version
+          CHECKS
