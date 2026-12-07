@@ -1,0 +1,25 @@
+{
+  "default_strategy": "preserve",
+  "auto_match_by_title": true,
+  "mappings": {
+    "REPLACE_SOURCE_FOLDER_UID_EXISTING": {
+      "mode": "existing",
+      "target_uid": "REPLACE_EXISTING_TARGET_FOLDER_UID"
+    },
+    "REPLACE_SOURCE_FOLDER_UID_CREATE": {
+      "mode": "create",
+      "target_uid": "k8s-migrated",
+      "target_title": "Kubernetes (Migrated)"
+    },
+    "REPLACE_SOURCE_FOLDER_UID_TO_GENERAL": {
+      "mode": "general"
+    }
+  },
+  "by_title": {
+    "Legacy Folder Name": {
+      "mode": "create",
+      "target_uid": "legacy-migrated",
+      "target_title": "Legacy (Migrated)"
+    }
+  }
+}

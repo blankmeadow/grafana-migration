@@ -1,0 +1,44 @@
+{
+  "default_source_target": {
+    "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+    "target_name": "VictoriaMetrics",
+    "target_type": "prometheus"
+  },
+  "by_uid": {
+    "REPLACE_SOURCE_PROM_UID": {
+      "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+      "target_name": "VictoriaMetrics",
+      "target_type": "prometheus"
+    }
+  },
+  "by_name": {
+    "Prometheus": {
+      "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+      "target_name": "VictoriaMetrics",
+      "target_type": "prometheus"
+    },
+    "prometheus": {
+      "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+      "target_name": "VictoriaMetrics",
+      "target_type": "prometheus"
+    }
+  },
+  "by_input": {
+    "DS_PROMETHEUS": {
+      "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+      "target_name": "VictoriaMetrics",
+      "target_type": "prometheus"
+    }
+  },
+  "by_type": {
+    "prometheus": {
+      "target_uid": "REPLACE_TARGET_VM_PROM_UID",
+      "target_name": "VictoriaMetrics",
+      "target_type": "prometheus"
+    }
+  },
+  "options": {
+    "allow_type_change": false,
+    "allow_exact_uid_passthrough": false
+  }
+}

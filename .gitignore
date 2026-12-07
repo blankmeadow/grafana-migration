@@ -1,0 +1,13 @@
+/config.env
+/datasource-mapping.json
+/folder-mapping.json
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+/backup/*
+!/backup/.gitkeep
+/reports/*
+!/reports/.gitkeep
